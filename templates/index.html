@@ -1,0 +1,320 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Appointment Scheduler | Book Your Appointment</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏥 Intelligent Medical Appointment Scheduler</div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="/schedule" class="nav-link">Schedule</a>
+                <a href="/logout" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Home) -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Efficient Medical Appointment Scheduling</h1>
+            <p class="hero-subtitle">Manage doctor appointments, patient registrations, and time slots with ease</p>
+            <div class="hero-buttons">
+                <a href="#dashboard" class="btn btn-hero-primary">Start Scheduling</a>
+                <a href="/schedule" class="btn btn-hero-secondary">View Schedule</a>
+            </div>
+        </div>
+        <div class="hero-graphic">
+            <div class="hero-icon">📅</div>
+        </div>
+    </section>
+<!-- Project Overview Section -->
+<section class="project-overview">
+    <div class="section-container">
+        <h2 class="section-title">Project Overview</h2>
+
+        <div class="overview-grid">
+            <div class="overview-card">
+                <h4>Problem</h4>
+                <p>Appointment Optimization</p>
+            </div>
+
+            <div class="overview-card">
+                <h4>Feasibility</h4>
+                <p>CSP-based</p>
+            </div>
+
+            <div class="overview-card">
+                <h4>Technique</h4>
+                <p>Backtracking</p>
+            </div>
+
+            <div class="overview-card">
+                <h4>Representation</h4>
+                <p>Constraints</p>
+            </div>
+
+            <div class="overview-card">
+                <h4>Tools</h4>
+                <p>Python</p>
+            </div>
+
+            <div class="overview-card">
+                <h4>Outcome</h4>
+                <p>Optimized Schedule</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="section-container">
+            <h2 class="section-title">Why Choose Our System?</h2>
+            <p class="section-subtitle">Streamlined scheduling for modern healthcare</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">👨‍⚕️</div>
+                    <h3>Manage Doctors</h3>
+                    <p>Register and organize multiple healthcare professionals easily</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏥</div>
+                    <h3>Patient Registration</h3>
+                    <p>Quick and efficient patient enrollment into your scheduling system</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏰</div>
+                    <h3>Flexible Scheduling</h3>
+                    <p>Create and manage appointment slots for maximum flexibility</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">✓</div>
+                    <h3>Conflict-Free</h3>
+                    <p>Intelligent system ensures no double-booking of appointments</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Fast Allocation</h3>
+                    <p>Automatic patient-to-doctor assignment in seconds</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">📊</div>
+                    <h3>Easy Viewing</h3>
+                    <p>Clear display of all generated appointments and schedules</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="section-container">
+            <!-- Alert Messages -->
+            {% if session.get('success') %}
+            <div class="alert alert-success">
+                <span class="alert-icon">✓</span> {{ session.pop('success') }}
+            </div>
+            {% endif %}
+            {% if session.get('error') %}
+            <div class="alert alert-error">
+                <span class="alert-icon">✗</span> {{ session.pop('error') }}
+            </div>
+            {% endif %}
+
+            <h2 class="section-title">Dashboard</h2>
+
+            <!-- Statistics Section -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍⚕️</div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ doctors }}</div>
+                        <div class="stat-label">Doctors</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏥</div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ patients }}</div>
+                        <div class="stat-label">Patients</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ doctors * 2 }}</div>
+                        <div class="stat-label">Slots</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ appointments }}</div>
+                        <div class="stat-label">Appointments</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor List Section -->
+            <div class="dashboard-section">
+                <h3 class="subsection-title">Available Doctors</h3>
+                {% if all_doctors %}
+                <div class="doctors-grid">
+                    {% for doctor in all_doctors %}
+                    <div class="doctor-card">
+                        <div class="doctor-icon">👨‍⚕️</div>
+                        <h4>{{ doctor[1] }}</h4>
+                        <p class="doctor-specialty">General Practice</p>
+                        <p class="doctor-id">ID: {{ doctor[0] }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="empty-message">No doctors registered yet.</p>
+                {% endif %}
+            </div>
+
+            <!-- Upcoming Appointments Preview Section -->
+            <div class="dashboard-section">
+                <h3 class="subsection-title">Recent Appointments</h3>
+                {% if recent_appointments %}
+                <div class="appointments-preview">
+                    {% for appt in recent_appointments %}
+                    <div class="appointment-preview-card">
+                        <div class="appointment-detail">
+                            <span class="label">Patient:</span>
+                            <span class="value">{{ appt[1] }}</span>
+                        </div>
+                        <div class="appointment-detail">
+                            <span class="label">Doctor:</span>
+                            <span class="value">{{ appt[2] }}</span>
+                        </div>
+                        <div class="appointment-detail">
+                            <span class="label">Time:</span>
+                            <span class="time-value">{{ appt[3] }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="empty-message">No appointments scheduled yet. Create doctors, patients, and slots, then generate a schedule.</p>
+                {% endif %}
+            </div>
+
+            <!-- Forms Section -->
+            <div class="forms-grid">
+                <!-- Add Doctor Card -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <h3>👨‍⚕️ Add Doctor</h3>
+                        <p>Register a new doctor</p>
+                    </div>
+                    <form action="/add_doctor" method="post" class="form">
+                        
+                        <div class="form-group">
+                            <label for="doctor_name">Doctor Name</label>
+                            <input type="text" name="specialty" placeholder="Specialty">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Add Doctor</button>
+                    </form>
+                </div>
+
+                <!-- Add Patient Card -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <h3>🏥 Add Patient</h3>
+                        <p>Register a new patient</p>
+                    </div>
+                    <form action="/add_patient" method="post" class="form">
+                        <div class="form-group">
+                            <label for="patient_name">Patient Name</label>
+                            <input 
+                                type="text" 
+                                id="patient_name"
+                                name="patient" 
+                                placeholder="e.g., Jane Doe"
+                                required
+                            >
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Add Patient</button>
+                    </form>
+                </div>
+
+                <!-- Add Slot Card -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <h3>⏰ Add Slot</h3>
+                        <p>Create appointment slot</p>
+                    </div>
+                    <form action="/add_slot" method="post" class="form">
+                        <div class="form-group">
+                            <label for="doctor_select">Doctor</label>
+                            <select id="doctor_select" name="doctor_id" required>
+                                <option value="">-- Select Doctor --</option>
+                                {% for doctor in doctors_list %}
+                                <option value="{{ doctor[0] }}">{{ doctor[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment_time">Time</label>
+                            <input 
+                                type="time" 
+                                id="appointment_time"
+                                name="time" 
+                                required
+                            >
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Add Slot</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Generate Schedule Section -->
+            <div class="generate-section">
+                <h3>Ready to Schedule?</h3>
+                <p>Click below to let the AI algorithm automatically assign patients to available slots</p>
+                <div class="generate-button-group">
+                    <a href="/generate" class="btn btn-generate">
+                        🤖 Generate Schedule (AI)
+                    </a>
+                    <a href="/schedule" class="btn btn-primary" style="margin-left: 10px;">
+                        📋 View Schedule
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <h4>Medical Appointment Scheduler</h4>
+                <p>Your trusted healthcare scheduling solution</p>
+                <p>Contact: <a href="mailto:prajktapadare1@gmail.com">prajktapadare1@gmail.com</a></p>
+                <p>Developed by <strong>Prajkta Padare</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Medical Appointment Scheduler. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

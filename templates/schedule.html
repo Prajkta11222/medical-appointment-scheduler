@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Schedule | Medical Scheduler</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏥 Medical Scheduler</div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/#dashboard" class="nav-link">Dashboard</a>
+                <a href="/schedule" class="nav-link active">Schedule</a>
+                <a href="/logout" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Schedule Section -->
+    <section class="schedule-section">
+        <div class="section-container">
+            <h2 class="section-title">Appointment Schedule</h2>
+            <p class="section-subtitle">Scheduled appointments overview</p>
+            <a href="/download" class="btn">Download CSV</a>
+
+            <!-- Alert Messages -->
+            {% if session.get('success') %}
+            <div class="alert alert-success">
+                <span class="alert-icon">✓</span> {{ session.pop('success') }}
+            </div>
+            {% endif %}
+            {% if session.get('error') %}
+            <div class="alert alert-error">
+                <span class="alert-icon">✗</span> {{ session.pop('error') }}
+            </div>
+            {% endif %}
+
+            <!-- Schedule Stats -->
+            <div class="schedule-stats">
+                <div class="stat-box">
+                    <span class="stat-icon">📅</span>
+                    <span class="stat-value">{{ count }}</span>
+                    <span class="stat-text">Total Appointments</span>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            {% if data %}
+            <div class="search-filter-section">
+                <input 
+                    type="text" 
+                    id="appointmentSearch" 
+                    class="search-input" 
+                    placeholder="🔍 Search by patient or doctor name..."
+                >
+                <div class="filter-info">
+                    Showing <span id="filteredCount">{{ count }}</span> of {{ count }} appointments
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Schedule Table -->
+            {% if data %}
+            <div class="table-wrapper">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Doctor Name</th>
+                            <th>Appointment Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                        <tr class="appointment-row">
+                            <td class="patient-name">{{ row[1] }}</td>
+                            <td class="doctor-name">{{ row[2] }}</td>
+                            <td class="appointment-time">
+                                <span class="time-badge">{{ row[3] }}</span>
+                            </td>
+                            <td class="status">{{ row['status'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Success Message -->
+            <div class="schedule-info">
+                <p>✓ Schedule successfully generated and ready to use</p>
+            </div>
+
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h3>No Appointments Scheduled Yet</h3>
+                <p>Go to the dashboard to add doctors, patients, and slots, then generate a schedule.</p>
+            </div>
+            {% endif %}
+
+            <!-- Navigation -->
+            <div class="schedule-actions">
+                <a href="/" class="btn btn-primary">← Back to Dashboard</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <h4>Medical Appointment Scheduler</h4>
+                <p>Your trusted healthcare scheduling solution</p>
+                <p>Contact: <a href="mailto:prajktapadare1@gmail.com">prajktapadare1@gmail.com</a></p>
+                <p>Developed by <strong>Prajkta Padare</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Medical Appointment Scheduler. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Search and Filter Script -->
+    <script>
+        // Get search input and table rows
+        const searchInput = document.getElementById('appointmentSearch');
+        const tableRows = document.querySelectorAll('.appointment-row');
+        const filteredCountSpan = document.getElementById('filteredCount');
+        const totalAppointments = tableRows.length;
+
+        // Add event listener for search input
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                const searchTerm = this.value.toLowerCase();
+                let visibleCount = 0;
+
+                tableRows.forEach(row => {
+                    // Get patient and doctor names from the row
+                    const patientName = row.querySelector('.patient-name').textContent.toLowerCase();
+                    const doctorName = row.querySelector('.doctor-name').textContent.toLowerCase();
+
+                    // Show or hide row based on search term
+                    if (patientName.includes(searchTerm) || doctorName.includes(searchTerm)) {
+                        row.style.display = '';
+                        visibleCount++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+
+                // Update the filtered count display
+                if (filteredCountSpan) {
+                    filteredCountSpan.textContent = visibleCount;
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

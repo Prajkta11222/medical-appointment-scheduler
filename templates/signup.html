@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Medical Scheduler</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="login-body">
+    <!-- Signup Container -->
+    <div class="login-container">
+        <!-- Left Side - Branding & Hero -->
+        <div class="login-hero">
+            <div class="login-hero-content">
+                <div class="login-hero-icon">🏥</div>
+                <h1 class="login-hero-title">Medical Scheduler</h1>
+                <p class="login-hero-subtitle">Create Your Account</p>
+                <ul class="login-benefits">
+                    <li>✓ Efficient Scheduling</li>
+                    <li>✓ Patient Management</li>
+                    <li>✓ Doctor Coordination</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Side - Signup Form -->
+        <div class="login-form-wrapper">
+            <div class="login-form-card">
+                <div class="login-form-header">
+                    <h2>Create Account</h2>
+                    <p>Join the Medical Scheduler system</p>
+                </div>
+
+                {% if error %}
+                <div class="login-error-alert">
+                    <span class="error-icon">⚠️</span>
+                    <span class="error-message">{{ error }}</span>
+                </div>
+                {% endif %}
+
+                <form method="POST" class="login-form">
+                    <div class="login-form-group">
+                        <label for="username" class="login-label">Username</label>
+                        <div class="login-input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input 
+                                type="text" 
+                                id="username"
+                                name="username" 
+                                class="login-input"
+                                placeholder="Choose a username (min 3 chars)" 
+                                required
+                                minlength="3"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="login-form-group">
+                        <label for="password" class="login-label">Password</label>
+                        <div class="login-input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input 
+                                type="password" 
+                                id="password"
+                                name="password" 
+                                class="login-input"
+                                placeholder="Enter password (min 4 chars)" 
+                                required
+                                minlength="4"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="login-form-group">
+                        <label for="confirm_password" class="login-label">Confirm Password</label>
+                        <div class="login-input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input 
+                                type="password" 
+                                id="confirm_password"
+                                name="confirm_password" 
+                                class="login-input"
+                                placeholder="Re-enter your password" 
+                                required
+                                minlength="4"
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">Create Account</button>
+                </form>
+
+                <p class="login-footer-text">
+                    Already have an account? <a href="/login" style="color: #007bff; text-decoration: none;">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
