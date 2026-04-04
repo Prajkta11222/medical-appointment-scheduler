@@ -6,7 +6,7 @@ An AI-based web application that automates medical appointment scheduling using 
 
 ## 🚀 Live Demo
 
-👉 Add your deployed link here:
+
 https://medical-appointment-scheduler.onrender.com
 
 ---
